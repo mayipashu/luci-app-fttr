@@ -9,3 +9,4 @@
 - Verify the RPCD method list and ACL whenever adding backend methods. The owner-approved HL202 console may send arbitrary shell strings through the existing authenticated LuCI write ACL to fttrctl for execution on the selected MQTT sub-gateway. Treat scripts as JSON/file data on the router; never evaluate them in the router shell. Do not add a command allowlist, separate login, or generic output redactor to this console.
 - Verify OMCI readback, real GEM data, and CWMP RPC independently; they are not interchangeable.
 - Do not commit or push unless the user explicitly requests it; do not overwrite live credentials or configuration.
+- This fork is frozen against upstream: never use GitHub's "Sync fork", never merge `LazuliKao/luci-app-fttr`. It only carries our own changes. See `FORK-POLICY.md`.
