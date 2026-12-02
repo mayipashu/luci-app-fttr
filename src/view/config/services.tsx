@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-import { dynamicChoices, field, grid, guardRemoval, preview, templateReference } from "./form";
+import { uciDefaults, uciPresets } from "../../api/generated/uci-defaults";
+import { dynamicChoices, field, grid, guardRemoval, omitRuntimeDefault, preview, templateReference } from "./form";
 import { list, serviceLabels, snapshot, wifiChoices } from "./model";
 import { removeTemplate } from "./operations";
 import { validateServiceList } from "./validation";
@@ -34,7 +35,7 @@ export function addServices(section: LuCI.form.AbstractSection): void {
 		s.description = _("Networks bind VLAN services to wired ports and optional SSIDs within one template.");
 		const template = templateReference(s);
 		preview(s, "_name", _("Network"), (id) => String(L.uci.get("fttr", id, "name") || _("New network")));
-		preview(s, "_vlan", _("VLAN"), (id) => String(L.uci.get("fttr", id, "vlan") || "0"));
+		preview(s, "_vlan", _("VLAN"), (id) => String(L.uci.get("fttr", id, "vlan") ?? "—"));
 		preview(s, "_services", _("WAN Service List (multi-select)"), (id) =>
 			list(L.uci.get("fttr", id, "service_list")).join(", "),
 		);
@@ -60,7 +61,8 @@ export function addServices(section: LuCI.form.AbstractSection): void {
 			["priority", _("Priority"), "range(0,7)"],
 		] as const) {
 			const option = field(s, L.form.Value, key, title, datatype);
-			option.default = "0";
+			if (key === "vlan") option.default = uciPresets.network.vlan;
+			else omitRuntimeDefault(option, uciDefaults.network.priority);
 			option.rmempty = false;
 			option.modalonly = true;
 		}

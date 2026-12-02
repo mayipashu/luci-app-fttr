@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: luci-app-fttr\n"
-"POT-Creation-Date: 2026-11-26 09:47+0800\n"
+"POT-Creation-Date: 2026-12-02 12:17+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -79,6 +79,9 @@ msgstr ""
 msgid "%d minutes ago"
 msgstr ""
 
+msgid "%d of %d available ports in this bridge"
+msgstr ""
+
 msgid "%d second ago"
 msgstr ""
 
@@ -92,6 +95,9 @@ msgid "%s (%s bytes, %s)"
 msgstr ""
 
 msgid "%s bytes"
+msgstr ""
+
+msgid "%s or *"
 msgstr ""
 
 msgid "1. Factory partition (first in Auto mode)"
@@ -137,6 +143,9 @@ msgid ""
 "and create a group first."
 msgstr ""
 
+msgid "A non-FTTR port to an FTTR ONU, including Ethernet on the same bridge"
+msgstr ""
+
 msgid "About"
 msgstr ""
 
@@ -155,10 +164,10 @@ msgstr ""
 msgid "ACS bootstrap"
 msgstr ""
 
-msgid "ACS redirect rules (FTTR ONUs)"
+msgid "ACS Connection Request"
 msgstr ""
 
-msgid "ACS state file"
+msgid "ACS redirect rules (FTTR ONUs)"
 msgstr ""
 
 msgid "ACS URL"
@@ -228,10 +237,16 @@ msgid ""
 "DNAT without modifying ONU settings."
 msgstr ""
 
+msgid "Affected items"
+msgstr ""
+
 msgid "ago"
 msgstr ""
 
 msgid "All"
+msgstr ""
+
+msgid "All available"
 msgstr ""
 
 msgid "All devices"
@@ -265,7 +280,16 @@ msgstr ""
 msgid "AN4475-G2 factory optical calibration"
 msgstr ""
 
+msgid "ANI entity"
+msgstr ""
+
 msgid "Another operation is in progress."
+msgstr ""
+
+msgid "AP receive link rate"
+msgstr ""
+
+msgid "AP transmit link rate"
 msgstr ""
 
 msgid ""
@@ -363,6 +387,9 @@ msgstr ""
 msgid "Automatic triggers"
 msgstr ""
 
+msgid "Automatic writes"
+msgstr ""
+
 msgid ""
 "Automatically provision standard G.988 transparent Layer 2 bridge for "
 "unrecognized or third-party GPON ONUs in O5 state."
@@ -439,7 +466,15 @@ msgstr ""
 msgid "Bound hardware flows"
 msgstr ""
 
+msgid "Bridge"
+msgstr ""
+
 msgid "Bridge / LAN (fttrN port)"
+msgstr ""
+
+msgid ""
+"Bridge existing fttr1 through fttrN. This does not create ports or reserve "
+"ONU IDs. Leave blank to select all available ports. Restart FTTR to apply."
 msgstr ""
 
 msgid "Bridge interface"
@@ -460,6 +495,9 @@ msgid "Bridge members"
 msgstr ""
 
 msgid "Bridge offload mask"
+msgstr ""
+
+msgid "Bridge pending"
 msgstr ""
 
 msgid "Bridge-mode MQTT access"
@@ -766,6 +804,11 @@ msgid "Corrected code words"
 msgstr ""
 
 msgid ""
+"Could not complete the Connection Request. Check the management network and "
+"port."
+msgstr ""
+
+msgid ""
 "Counters cover only currently bound flows and may decrease when flows "
 "expire. Driver-exported zeroes are not proof of no traffic. AN7581 native "
 "L2B counters are unavailable; — means unavailable, not zero."
@@ -857,6 +900,9 @@ msgid "Data size"
 msgstr ""
 
 msgid "Data sources"
+msgstr ""
+
+msgid "Data VLAN"
 msgstr ""
 
 msgid "Decoded"
@@ -1067,6 +1113,11 @@ msgstr ""
 msgid "Eligible ports"
 msgstr ""
 
+msgid ""
+"Eligible traffic requires hardware flowtable hooks for its path. Saving here "
+"does not change firewall settings."
+msgstr ""
+
 msgid "Enable"
 msgstr ""
 
@@ -1079,6 +1130,9 @@ msgstr ""
 msgid "Enable bridge-mode MQTT redirect"
 msgstr ""
 
+msgid "Enable external to ONU offload"
+msgstr ""
+
 msgid "Enable FTTR hardware offload"
 msgstr ""
 
@@ -1089,6 +1143,9 @@ msgid "Enable management network"
 msgstr ""
 
 msgid "Enable ONU bridge offload"
+msgstr ""
+
+msgid "Enable ONU to external offload"
 msgstr ""
 
 msgid "Enable provisioning"
@@ -1109,6 +1166,9 @@ msgstr ""
 msgid "Engine and admission status"
 msgstr ""
 
+msgid "Engine attached"
+msgstr ""
+
 msgid ""
 "Enter a complete LANDevice.1 interface reference, without trailing dot or "
 "comma."
@@ -1123,6 +1183,9 @@ msgstr ""
 msgid "Enter a valid IPv4 address."
 msgstr ""
 
+msgid "Enter a valid Linux interface name (up to 15 characters)."
+msgstr ""
+
 msgid "Enter a VLAN ID in 1–4094."
 msgstr ""
 
@@ -1130,6 +1193,12 @@ msgid "Enter an IPv4 address or CIDR prefix (e.g. 10.0.0.1 or 10.20.30.0/24)."
 msgstr ""
 
 msgid "Enter at least one VLAN ID in 1–4094."
+msgstr ""
+
+msgid "Enter exactly 20 hexadecimal digits."
+msgstr ""
+
+msgid "Enter exactly one GPON PLOAM password: ASCII or hexadecimal."
 msgstr ""
 
 msgid "Enter printable ASCII credentials within the supported length."
@@ -1140,7 +1209,15 @@ msgid ""
 "inbound HTTP Basic credentials. No custom credential defaults are assumed."
 msgstr ""
 
+msgid ""
+"Enter this device's Connection Request username and password in its CWMP "
+"settings."
+msgstr ""
+
 msgid "Entity"
+msgstr ""
+
+msgid "Entries"
 msgstr ""
 
 msgid "Equalization delay"
@@ -1205,10 +1282,16 @@ msgstr ""
 msgid "Exit code"
 msgstr ""
 
+msgid "Expected GPON PLOAM password (ASCII)"
+msgstr ""
+
+msgid "Expected GPON PLOAM password (hex)"
+msgstr ""
+
 msgid "Expected LOID"
 msgstr ""
 
-msgid "Expected password"
+msgid "Expected OMCI password"
 msgstr ""
 
 msgid "Explicit wildcard (* — any valid path)"
@@ -1218,6 +1301,9 @@ msgid "Export JSON"
 msgstr ""
 
 msgid "Export NDJSON"
+msgstr ""
+
+msgid "External"
 msgstr ""
 
 msgid "Factory calibration applied through checked I2C transactions."
@@ -1235,6 +1321,9 @@ msgid "Factory Tool"
 msgstr ""
 
 msgid "Failed"
+msgstr ""
+
+msgid "Failed stage"
 msgstr ""
 
 msgid "Failed to parse calibration file"
@@ -1267,10 +1356,21 @@ msgstr ""
 msgid "File written to"
 msgstr ""
 
+msgid ""
+"Fill only one PLOAM password field. ASCII is padded with zero bytes to 10 "
+"bytes."
+msgstr ""
+
 msgid "Filter by name, serial, MAC or IP…"
 msgstr ""
 
 msgid "Filter devices by name, serial, MAC or IP"
+msgstr ""
+
+msgid "Filter list"
+msgstr ""
+
+msgid "Filter loaded objects by name, MAC or IP"
 msgstr ""
 
 msgid "Firewall hooks"
@@ -1311,6 +1411,12 @@ msgid ""
 "table."
 msgstr ""
 
+msgid "Forward operation"
+msgstr ""
+
+msgid "Forwarding verified"
+msgstr ""
+
 msgid "FPGA"
 msgstr ""
 
@@ -1346,10 +1452,19 @@ msgid ""
 "fttrctl CLI utility."
 msgstr ""
 
+msgid "FTTR downstream bridge"
+msgstr ""
+
+msgid "FTTR downstream bridge port limit"
+msgstr ""
+
 msgid "FTTR hardware status"
 msgstr ""
 
 msgid "FTTR ONU → WAN NAT44 and routed hardware acceleration"
+msgstr ""
+
+msgid "FTTR ONU to a non-FTTR port, including Ethernet on the same bridge"
 msgstr ""
 
 msgid "FTTR overview"
@@ -1365,6 +1480,9 @@ msgid "FTTR topology graph"
 msgstr ""
 
 msgid "G.988 encoded field values"
+msgstr ""
+
+msgid "GEM ports"
 msgstr ""
 
 msgid "General Settings"
@@ -1403,6 +1521,9 @@ msgid "GPON downstream optical emission"
 msgstr ""
 
 msgid "GPON downstream transmission"
+msgstr ""
+
+msgid "GPON PLOAM password"
 msgstr ""
 
 msgid "GPON TX control register"
@@ -1474,6 +1595,17 @@ msgstr ""
 msgid "HTTP Basic username"
 msgstr ""
 
+msgid "HTTP request accepted and Event 6 Inform observed."
+msgstr ""
+
+msgid ""
+"HTTP request accepted, but no Event 6 Inform was observed. Periodic Inform "
+"may still be working."
+msgstr ""
+
+msgid "HTTP request accepted; waiting for Event 6 Inform."
+msgstr ""
+
 msgid "Identity age"
 msgstr ""
 
@@ -1524,6 +1656,11 @@ msgid "Index %s → Code %s"
 msgstr ""
 
 msgid "Inherit global policy"
+msgstr ""
+
+msgid ""
+"Inherit uses the entire global policy. A device override uses only the "
+"credentials entered here."
 msgstr ""
 
 msgid "Inner filter (priority / VID / TPID-DEI)"
@@ -1588,6 +1725,9 @@ msgstr ""
 msgid "Invalid MIB snapshot size"
 msgstr ""
 
+msgid "Inventory age"
+msgstr ""
+
 msgid "Inventory unavailable for this node."
 msgstr ""
 
@@ -1633,6 +1773,9 @@ msgstr ""
 msgid "Last Inform: %s"
 msgstr ""
 
+msgid "Last observed"
+msgstr ""
+
 msgid "Last received"
 msgstr ""
 
@@ -1648,6 +1791,9 @@ msgstr ""
 msgid "Last update / task"
 msgstr ""
 
+msgid "Last verified"
+msgstr ""
+
 msgid "Last write: %s"
 msgstr ""
 
@@ -1661,6 +1807,15 @@ msgid "Learned"
 msgstr ""
 
 msgid "Learned behind gateway"
+msgstr ""
+
+msgid "Learned from bridge table"
+msgstr ""
+
+msgid "Learning age at sample time"
+msgstr ""
+
+msgid "Learning bridge"
 msgstr ""
 
 msgid "Leave unchanged"
@@ -1751,6 +1906,9 @@ msgstr ""
 msgid "LOID and password"
 msgstr ""
 
+msgid "LOID only"
+msgstr ""
+
 msgid "LuCI FTTR App"
 msgstr ""
 
@@ -1782,7 +1940,7 @@ msgstr ""
 msgid "Managed bridge"
 msgstr ""
 
-msgid "Managed bridge interface for FTTR logical devices (default: br-lan)"
+msgid "Managed bridge interface for FTTR logical devices (default: %s)"
 msgstr ""
 
 msgid "Managed objects and lifecycle intent"
@@ -1827,6 +1985,9 @@ msgstr ""
 msgid "Manual"
 msgstr ""
 
+msgid "Manual action"
+msgstr ""
+
 msgid ""
 "Manual mode only discovers and plans. Use Apply management configuration on "
 "the Synchronization page to create or update the isolated network, ACS "
@@ -1855,6 +2016,12 @@ msgid "Master switch for FTTR port NPU hardware acceleration admission"
 msgstr ""
 
 msgid "Matched"
+msgstr ""
+
+msgid "Matching loaded objects: %d of %d"
+msgstr ""
+
+msgid "Matching terminals: %d"
 msgstr ""
 
 msgid "Memory"
@@ -1925,6 +2092,9 @@ msgstr ""
 msgid "More identity information"
 msgstr ""
 
+msgid "More search results"
+msgstr ""
+
 msgid "MQTT ready"
 msgstr ""
 
@@ -1944,6 +2114,11 @@ msgid "Name"
 msgstr ""
 
 msgid "Name is required."
+msgstr ""
+
+msgid ""
+"Name of an existing Linux bridge. Leave blank to use %s. Restart FTTR to "
+"apply."
 msgstr ""
 
 msgid "Network"
@@ -2019,6 +2194,9 @@ msgstr ""
 msgid "No entities recorded for this ME class."
 msgstr ""
 
+msgid "No GEM ports reported."
+msgstr ""
+
 msgid "No HL202 optical devices were found."
 msgstr ""
 
@@ -2063,6 +2241,17 @@ msgstr ""
 msgid "No valid data"
 msgstr ""
 
+msgid ""
+"No verified default credentials. Turn off backend defaults and enter this "
+"device's existing Connection Request credentials."
+msgstr ""
+
+msgid "No VLAN filters reported."
+msgstr ""
+
+msgid "No VLAN operations reported."
+msgstr ""
+
 msgid "Node and link details"
 msgstr ""
 
@@ -2093,6 +2282,9 @@ msgstr ""
 msgid "Not configured"
 msgstr ""
 
+msgid "Not observed in this snapshot"
+msgstr ""
+
 msgid "Not pinned"
 msgstr ""
 
@@ -2102,16 +2294,28 @@ msgstr ""
 msgid "Not ready"
 msgstr ""
 
+msgid "Not received"
+msgstr ""
+
 msgid "Not registered"
 msgstr ""
 
 msgid "Not required"
 msgstr ""
 
+msgid "Not selected for bridging"
+msgstr ""
+
 msgid "Not started"
 msgstr ""
 
 msgid "Not Started"
+msgstr ""
+
+msgid "Not supported"
+msgstr ""
+
+msgid "Not verified"
 msgstr ""
 
 msgid "Note: Register"
@@ -2133,6 +2337,9 @@ msgid "NPU hardware acceleration"
 msgstr ""
 
 msgid "NPU hardware acceleration is not compiled or unsupported on this target."
+msgstr ""
+
+msgid "NPU policy uses a different bridge: %s"
 msgstr ""
 
 msgid "NPU status request timed out"
@@ -2171,6 +2378,9 @@ msgstr ""
 msgid "Observation interface"
 msgstr ""
 
+msgid "Observation status"
+msgstr ""
+
 msgid "Observed identity and relationship"
 msgstr ""
 
@@ -2207,6 +2417,12 @@ msgstr ""
 msgid "Offline sample at raw 0x5980:"
 msgstr ""
 
+msgid "Offload"
+msgstr ""
+
+msgid "OLT channel GEM"
+msgstr ""
+
 msgid "OMCC version"
 msgstr ""
 
@@ -2240,6 +2456,9 @@ msgstr ""
 msgid "ONU bridge offload"
 msgstr ""
 
+msgid "ONU FEC (↓ / ↑)"
+msgstr ""
+
 msgid "ONU FEC monitoring"
 msgstr ""
 
@@ -2261,10 +2480,19 @@ msgstr ""
 msgid "ONU slot"
 msgstr ""
 
+msgid "ONU-reported GPON PLOAM password (hex)"
+msgstr ""
+
 msgid "ONU-reported LOID"
 msgstr ""
 
-msgid "ONU-reported password"
+msgid "ONU-reported OMCI password"
+msgstr ""
+
+msgid "ONU/external offload"
+msgstr ""
+
+msgid "Open FTTR configuration"
 msgstr ""
 
 msgid "Open optical status and ONU/MIB details"
@@ -2321,6 +2549,12 @@ msgstr ""
 msgid "Optical serial"
 msgstr ""
 
+msgid "Optical SN allowlist"
+msgstr ""
+
+msgid "Optical SN and GPON PLOAM password"
+msgstr ""
+
 msgid "Optical sub-gateway"
 msgstr ""
 
@@ -2339,6 +2573,9 @@ msgid "Original ACS target"
 msgstr ""
 
 msgid "Original endpoints"
+msgstr ""
+
+msgid "Outcome"
 msgstr ""
 
 msgid "Outer filter (priority / VID / TPID-DEI)"
@@ -2409,6 +2646,9 @@ msgstr ""
 msgid "Periodic synchronization interval (minutes)"
 msgstr ""
 
+msgid "Phase"
+msgstr ""
+
 msgid "Physical link speed"
 msgstr ""
 
@@ -2430,6 +2670,9 @@ msgstr ""
 msgid "Platform"
 msgstr ""
 
+msgid "PON mode"
+msgstr ""
+
 msgid "PONWrt Firmware"
 msgstr ""
 
@@ -2437,6 +2680,9 @@ msgid "Port admission"
 msgstr ""
 
 msgid "Port bindings"
+msgstr ""
+
+msgid "Port ID"
 msgstr ""
 
 msgid "Port status"
@@ -2458,6 +2704,9 @@ msgid "Preview differences (read-only)"
 msgstr ""
 
 msgid "Previous configuration"
+msgstr ""
+
+msgid "Previous observation"
 msgstr ""
 
 msgid "Previous snapshot retained"
@@ -2485,6 +2734,9 @@ msgid "Provisioning details"
 msgstr ""
 
 msgid "Provisioning is disabled"
+msgstr ""
+
+msgid "Publication"
 msgstr ""
 
 msgid "Quick diagnostic commands"
@@ -2522,6 +2774,9 @@ msgstr ""
 msgid "Read duration"
 msgstr ""
 
+msgid "Read error"
+msgstr ""
+
 msgid "Read MIB"
 msgstr ""
 
@@ -2546,6 +2801,9 @@ msgstr ""
 msgid ""
 "Read-only observed register diagnostics. Sampling is limited to 120 samples "
 "and 60 seconds; it stops when this panel becomes inactive."
+msgstr ""
+
+msgid "Readback verified"
 msgstr ""
 
 msgid "Reading"
@@ -2593,6 +2851,9 @@ msgstr ""
 msgid "Received bytes"
 msgstr ""
 
+msgid "Received frame rules"
+msgstr ""
+
 msgid "Received multicast"
 msgstr ""
 
@@ -2612,6 +2873,9 @@ msgid "Records / diagnostics"
 msgstr ""
 
 msgid "Recovering"
+msgstr ""
+
+msgid "Recovery"
 msgstr ""
 
 msgid "Redirect ACS target"
@@ -2668,6 +2932,9 @@ msgid "Relationship"
 msgstr ""
 
 msgid "Reload"
+msgstr ""
+
+msgid "Remote execution"
 msgstr ""
 
 msgid "Remote shell command"
@@ -2770,6 +3037,9 @@ msgstr ""
 msgid "Revision"
 msgstr ""
 
+msgid "Routed"
+msgstr ""
+
 msgid "Routed offload mask"
 msgstr ""
 
@@ -2785,7 +3055,13 @@ msgstr ""
 msgid "Rule name"
 msgstr ""
 
+msgid "Running downstream bridge"
+msgstr ""
+
 msgid "RX wavelength"
+msgstr ""
+
+msgid "s"
 msgstr ""
 
 msgid "Sample time"
@@ -2870,6 +3146,9 @@ msgstr ""
 msgid "Search ME name or Class ID…"
 msgstr ""
 
+msgid "Searching terminal observations…"
+msgstr ""
+
 msgid "Security"
 msgstr ""
 
@@ -2950,6 +3229,9 @@ msgstr ""
 msgid "Self-heal / retry"
 msgstr ""
 
+msgid "Sending Connection Request…"
+msgstr ""
+
 msgid "Service IP / Netmask"
 msgstr ""
 
@@ -2985,6 +3267,11 @@ msgstr ""
 msgid "Skipped"
 msgstr ""
 
+msgid ""
+"SN modes use the optical serial numbers of configured devices as an "
+"allowlist."
+msgstr ""
+
 msgid "Snapshot"
 msgstr ""
 
@@ -2995,6 +3282,9 @@ msgid "Software images"
 msgstr ""
 
 msgid "Some data sources are unavailable"
+msgstr ""
+
+msgid "Some gateway inventories could not be searched."
 msgstr ""
 
 msgid "Source"
@@ -3071,6 +3361,9 @@ msgid "Status"
 msgstr ""
 
 msgid "Status refresh failed: %s"
+msgstr ""
+
+msgid "Status unavailable"
 msgstr ""
 
 msgid "Status:"
@@ -3190,13 +3483,45 @@ msgstr ""
 msgid "Templates"
 msgstr ""
 
+msgid "Terminal reply"
+msgstr ""
+
+msgid "Terminal search results"
+msgstr ""
+
 msgid "Text omitted at the shared byte limit."
 msgstr ""
 
 msgid "The calibration profile changed. Reload this page."
 msgstr ""
 
+msgid "The Connection Request HTTP response exceeded the size limit."
+msgstr ""
+
 msgid "The continuation is no longer valid. Refresh the topology."
+msgstr ""
+
+msgid ""
+"The device did not advertise a usable Connection Request URL matching its "
+"Inform source."
+msgstr ""
+
+msgid "The device rejected the Connection Request."
+msgstr ""
+
+msgid ""
+"The device replied without Digest authentication. Active wake-up is "
+"unverified."
+msgstr ""
+
+msgid ""
+"The device returned 401 after Digest authentication. Check its Connection "
+"Request username and password."
+msgstr ""
+
+msgid ""
+"The device returned 401 without a usable Digest challenge. Check the "
+"Connection Request port and the device's Digest support."
 msgstr ""
 
 msgid ""
@@ -3227,9 +3552,6 @@ msgid "The selected platform does not expose this ONU-ID as an available interfa
 msgstr ""
 
 msgid "The selected version was applied by the optical owner."
-msgstr ""
-
-msgid "The state file path must be absolute."
 msgstr ""
 
 msgid "The tutorial for adding and configuring sub-gateways will be provided here."
@@ -3515,6 +3837,9 @@ msgstr ""
 msgid "Upstream gateway"
 msgstr ""
 
+msgid "Upstream PHY rate"
+msgstr ""
+
 msgid "Uptime"
 msgstr ""
 
@@ -3525,6 +3850,9 @@ msgid "Use 0 to disable, or 1–1440 minutes."
 msgstr ""
 
 msgid "Use 1–%s printable ASCII characters; spaces are significant."
+msgstr ""
+
+msgid "Use 20 hexadecimal digits to specify the exact 10 bytes."
 msgstr ""
 
 msgid ""
@@ -3570,6 +3898,9 @@ msgstr ""
 msgid "Verified"
 msgstr ""
 
+msgid "Verified revision"
+msgstr ""
+
 msgid "Verifying"
 msgstr ""
 
@@ -3591,6 +3922,12 @@ msgstr ""
 msgid "VLAN"
 msgstr ""
 
+msgid "VLAN filters"
+msgstr ""
+
+msgid "VLAN operations"
+msgstr ""
+
 msgid "VLAN tables collected"
 msgstr ""
 
@@ -3610,6 +3947,9 @@ msgid "Waiting broker"
 msgstr ""
 
 msgid "Waiting evidence"
+msgstr ""
+
+msgid "Waiting for bridge"
 msgstr ""
 
 msgid "Waiting for device reset recovery"
@@ -3686,10 +4026,19 @@ msgstr ""
 msgid "Wi-Fi"
 msgstr ""
 
+msgid "Wi-Fi associated"
+msgstr ""
+
 msgid "Wi-Fi cleanup policy"
 msgstr ""
 
+msgid "Wi-Fi frequency"
+msgstr ""
+
 msgid "Wi-Fi reconciling"
+msgstr ""
+
+msgid "Wi-Fi signal"
 msgstr ""
 
 msgid "Wi-Fi stage"
@@ -3707,7 +4056,13 @@ msgstr ""
 msgid "Wireless association"
 msgstr ""
 
+msgid "Write attempted"
+msgstr ""
+
 msgid "Write settings and execution"
+msgstr ""
+
+msgid "Write verified"
 msgstr ""
 
 msgid "Writing"

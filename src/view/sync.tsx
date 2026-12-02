@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import type { AcsWakeStatus } from "../api/generated/types";
 import { isPageHidden } from "../visibility";
 import badgeCss from "./components/badge.css?inline";
 import { formatDate as date, formatAge, text } from "./components/formatters";
@@ -74,6 +75,51 @@ function renderStateBadge(value?: string, customTitle?: string): HTMLElement {
 		<span class={`fttr-badge fttr-badge-${badgeType}`} title={customTitle || value}>
 			{label}
 		</span>
+	);
+}
+
+function renderAcsWake(status: AcsWakeStatus | undefined): HTMLElement | null {
+	if (!status) return null;
+	const hints = {
+		default_credentials_unavailable: _(
+			"No verified default credentials. Turn off backend defaults and enter this device's existing Connection Request credentials.",
+		),
+		missing_credentials: _("Enter this device's Connection Request username and password in its CWMP settings."),
+		authentication_rejected: _(
+			"The device returned 401 after Digest authentication. Check its Connection Request username and password.",
+		),
+		digest_challenge_unavailable: _(
+			"The device returned 401 without a usable Digest challenge. Check the Connection Request port and the device's Digest support.",
+		),
+		invalid_url: _("The device did not advertise a usable Connection Request URL matching its Inform source."),
+		http_rejected: _("The device rejected the Connection Request."),
+		unauthenticated: _("The device replied without Digest authentication. Active wake-up is unverified."),
+		transport_error: _("Could not complete the Connection Request. Check the management network and port."),
+		response_too_large: _("The Connection Request HTTP response exceeded the size limit."),
+		requesting: _("Sending Connection Request…"),
+		waiting_callback: _("HTTP request accepted; waiting for Event 6 Inform."),
+		callback_not_observed: _(
+			"HTTP request accepted, but no Event 6 Inform was observed. Periodic Inform may still be working.",
+		),
+		callback_observed: _("HTTP request accepted and Event 6 Inform observed."),
+	};
+	const warning = !["requesting", "waiting_callback", "callback_observed"].includes(status.state);
+	const showSettings = ["default_credentials_unavailable", "missing_credentials", "authentication_rejected"].includes(
+		status.state,
+	);
+	return (
+		<p class={warning ? "alert-message warning" : "alert-message info"} role="status">
+			<strong>{_("ACS Connection Request")}:</strong> {hints[status.state]}
+			{status.http_status !== undefined &&
+			status.state !== "authentication_rejected" &&
+			status.state !== "digest_challenge_unavailable"
+				? ` (HTTP ${status.http_status})`
+				: null}
+			{showSettings ? " " : null}
+			{showSettings ? (
+				<a href={L.url("admin", "network", "fttr", "config")}>{_("Open FTTR configuration")}</a>
+			) : null}
+		</p>
 	);
 }
 
@@ -764,6 +810,33 @@ function deviceCard(
 			service_type: "wifi",
 		})),
 	];
+	const recovery: Array<[string, HTMLElement | string]> = [];
+	if (op.phase) recovery.push([_("Phase"), text(op.phase)]);
+	if (op.outcome) recovery.push([_("Outcome"), renderStateBadge(op.outcome)]);
+	if (op.recovery_state) recovery.push([_("Recovery"), renderStateBadge(op.recovery_state)]);
+	if (op.error_stage) recovery.push([_("Failed stage"), text(op.error_stage)]);
+	if (op.manual_action) recovery.push([_("Manual action"), text(op.manual_action)]);
+	if (op.publication_state) recovery.push([_("Publication"), renderStateBadge(op.publication_state)]);
+	if (op.remote_execution_state) {
+		recovery.push([_("Remote execution"), renderStateBadge(op.remote_execution_state)]);
+	}
+	if (op.automatic_write_admission) {
+		recovery.push([_("Automatic writes"), text(op.automatic_write_admission)]);
+	}
+	const writeFlags: Array<[string, boolean | undefined]> = [
+		[_("Write attempted"), op.write_attempted],
+		[_("Write verified"), op.write_verified],
+		[_("Readback verified"), op.readback_verified],
+		[_("Terminal reply"), op.terminal_received],
+	];
+	for (const [label, value] of writeFlags) {
+		if (value != null) recovery.push([label, value ? _("Yes") : _("No")]);
+	}
+	if (op.affected_items?.length) {
+		recovery.push([_("Affected items"), op.affected_items.join(", ")]);
+	}
+	if (op.last_verified_at) recovery.push([_("Last verified"), date(op.last_verified_at)]);
+	if (op.verified_revision) recovery.push([_("Verified revision"), op.verified_revision]);
 
 	const confirmReset = () => {
 		const label = device.name || device.optical_sn;
@@ -878,6 +951,7 @@ function deviceCard(
 						<span class="fttr-pill-label">MQTT:</span> {renderStateBadge(device.mqtt?.state)}
 					</span>
 				</div>
+				{renderAcsWake(device.management?.acs_wake)}
 			</section>
 
 			<section aria-label={_("ACS bootstrap")}>
@@ -937,6 +1011,18 @@ function deviceCard(
 				{op.reconcile_reason ? (
 					<div class="alert-message info" style="margin:8px 0;font-size:85%">
 						{op.reconcile_reason}
+					</div>
+				) : null}
+
+				{recovery.length ? (
+					<div class="fttr-card" style="margin:8px 0">
+						<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:90%">
+							{recovery.map(([label, value]) => (
+								<span>
+									<span style="color:#888">{label}:</span> {value}
+								</span>
+							))}
+						</div>
 					</div>
 				) : null}
 

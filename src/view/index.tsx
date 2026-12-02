@@ -225,6 +225,15 @@ function createPortCard(number: number): PortCard {
 			);
 			if (port?.reserved_sn && port.onu_id !== undefined)
 				portStateNode.textContent += ` · ${_("Fixed interface")}`;
+			const downstream = status.downstream?.ports.find((item) => item.number === number);
+			if (downstream) {
+				const membership = downstream.master
+					? `${downstream.interface} → ${downstream.master}${downstream.managed ? "" : ` (${_("External")})`}`
+					: downstream.selected
+						? _("Bridge pending")
+						: _("Not selected for bridging");
+				portStateNode.textContent += ` · ${membership}${downstream.error ? ` · ${downstream.error}` : ""}`;
+			}
 			onuNode.textContent = text(port?.onu_sn ?? onu?.serial_number ?? port?.reserved_sn ?? port?.onu_id);
 			element.title = port?.reserved_sn ? `${_("Reserved")}: ${port.reserved_sn}` : "";
 			macNode.textContent = text(device?.mac);
@@ -269,6 +278,7 @@ function createOnuRow(onu: SubGateway, platform: PlatformInfoReply, onSaved: (st
 	const businessNode = <span class="fttr-badge" />;
 	const firmwareNode = <span style="font-size:90%" />;
 	const dataInterfaceNode = <code style="font-size:90%" />;
+	const ponModeNode = <div style="font-size:85%" />;
 	const cwmpNode = <span class="fttr-badge" />;
 	const provisioningNode = <span class="fttr-badge" />;
 	const wifiSyncNode = <span class="fttr-badge" />;
@@ -285,7 +295,10 @@ function createOnuRow(onu: SubGateway, platform: PlatformInfoReply, onSaved: (st
 			<td>{registrationNode}</td>
 			<td>{businessNode}</td>
 			<td>{firmwareNode}</td>
-			<td>{dataInterfaceNode}</td>
+			<td>
+				{dataInterfaceNode}
+				{ponModeNode}
+			</td>
 			<td>{cwmpNode}</td>
 			<td>{provisioningNode}</td>
 			<td>{wifiSyncNode}</td>
@@ -347,6 +360,12 @@ function createOnuRow(onu: SubGateway, platform: PlatformInfoReply, onSaved: (st
 			}
 
 			dataInterfaceNode.textContent = text(value.data_path?.interface);
+			const ponParts: string[] = [];
+			if (value.pon_mode) ponParts.push(value.pon_mode);
+			if (value.upstream_phy_rate_gbps != null) {
+				ponParts.push(`↑ ${value.upstream_phy_rate_gbps.toFixed(3)} Gbps`);
+			}
+			ponModeNode.textContent = ponParts.join(" · ");
 
 			const cwmpSpec = getCwmpBadgeSpec(value.management);
 			updateBadge(cwmpNode, cwmpSpec.tone, cwmpSpec.label, cwmpSpec.title);

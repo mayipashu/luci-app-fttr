@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: luci-app-fttr\n"
-"POT-Creation-Date: 2026-11-26 09:47+0800\n"
+"POT-Creation-Date: 2026-12-02 12:17+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: LazuliKao\n"
@@ -79,6 +79,9 @@ msgstr "%d 分钟"
 msgid "%d minutes ago"
 msgstr "%d 分钟前"
 
+msgid "%d of %d available ports in this bridge"
+msgstr "此桥接中 %d 个可用端口中的 %d 个"
+
 msgid "%d second ago"
 msgstr "%d 秒前"
 
@@ -93,6 +96,9 @@ msgstr "%s（%s 字节，%s）"
 
 msgid "%s bytes"
 msgstr "%s 字节"
+
+msgid "%s or *"
+msgstr "%s 或 *"
 
 msgid "1. Factory partition (first in Auto mode)"
 msgstr "1. 工厂分区（Auto 模式下第一个）"
@@ -137,6 +143,9 @@ msgid ""
 "and create a group first."
 msgstr "分组不存在表示设备仍关联着已删除的分组。请编辑该设备，选择一个现有分组。如果没有合适的分组，请先关闭此窗口并创建分组。"
 
+msgid "A non-FTTR port to an FTTR ONU, including Ethernet on the same bridge"
+msgstr "非 FTTR 端口到 FTTR ONU，包括同一桥接上的以太网"
+
 msgid "About"
 msgstr "关于"
 
@@ -155,11 +164,11 @@ msgstr "账户数据不可用。"
 msgid "ACS bootstrap"
 msgstr "ACS 引导配置"
 
+msgid "ACS Connection Request"
+msgstr "ACS 主动连接请求"
+
 msgid "ACS redirect rules (FTTR ONUs)"
 msgstr "ACS 重定向规则（FTTR ONU）"
-
-msgid "ACS state file"
-msgstr "ACS 状态文件"
 
 msgid "ACS URL"
 msgstr "ACS URL"
@@ -230,11 +239,17 @@ msgstr ""
 "在 br-tr069 管理桥下发控制器管理 IP 作为默认网关（DHCP Option 3），同时保持防火墙 forward 为 "
 "REJECT，使指向外部任意 ACS IP（如 10.x.x.x）的 FTTR ONU 无需改配即可进入 prerouting DNAT 劫持。"
 
+msgid "Affected items"
+msgstr "受影响条目"
+
 msgid "ago"
 msgstr "之前"
 
 msgid "All"
 msgstr "全部"
+
+msgid "All available"
+msgstr "全部可用"
 
 msgid "All devices"
 msgstr "所有设备"
@@ -267,8 +282,17 @@ msgstr "备用温度参数（Alt Temp）"
 msgid "AN4475-G2 factory optical calibration"
 msgstr "AN4475-G2 原厂光路校准"
 
+msgid "ANI entity"
+msgstr "ANI 实体"
+
 msgid "Another operation is in progress."
 msgstr "另一个操作正在进行中。"
+
+msgid "AP receive link rate"
+msgstr "AP 接收链路速率"
+
+msgid "AP transmit link rate"
+msgstr "AP 发送链路速率"
 
 msgid ""
 "Application confirms the checked I2C sequence, not full register readback, "
@@ -365,6 +389,9 @@ msgstr "自动分配"
 msgid "Automatic triggers"
 msgstr "自动触发机制"
 
+msgid "Automatic writes"
+msgstr "自动写入"
+
 msgid ""
 "Automatically provision standard G.988 transparent Layer 2 bridge for "
 "unrecognized or third-party GPON ONUs in O5 state."
@@ -441,8 +468,16 @@ msgstr "同时启用（fttrN + br-tr069）"
 msgid "Bound hardware flows"
 msgstr "硬件绑定流数"
 
+msgid "Bridge"
+msgstr "桥接"
+
 msgid "Bridge / LAN (fttrN port)"
 msgstr "桥接 / LAN 侧（fttrN 端口）"
+
+msgid ""
+"Bridge existing fttr1 through fttrN. This does not create ports or reserve "
+"ONU IDs. Leave blank to select all available ports. Restart FTTR to apply."
+msgstr "桥接现有的 fttr1 到 fttrN。这不会创建端口或保留 ONU ID。留空以选择所有可用端口。重启 FTTR 以应用。"
 
 msgid "Bridge interface"
 msgstr "桥接接口"
@@ -463,6 +498,9 @@ msgstr "桥接成员"
 
 msgid "Bridge offload mask"
 msgstr "桥接卸载掩码"
+
+msgid "Bridge pending"
+msgstr "桥接待处理"
 
 msgid "Bridge-mode MQTT access"
 msgstr "桥接模式 MQTT 定向接入"
@@ -768,6 +806,11 @@ msgid "Corrected code words"
 msgstr "已纠正码字"
 
 msgid ""
+"Could not complete the Connection Request. Check the management network and "
+"port."
+msgstr "未能完成连接请求。请检查管理网络和端口。"
+
+msgid ""
 "Counters cover only currently bound flows and may decrease when flows "
 "expire. Driver-exported zeroes are not proof of no traffic. AN7581 native "
 "L2B counters are unavailable; — means unavailable, not zero."
@@ -860,6 +903,9 @@ msgstr "数据大小"
 
 msgid "Data sources"
 msgstr "数据来源"
+
+msgid "Data VLAN"
+msgstr "数据 VLAN"
 
 msgid "Decoded"
 msgstr "已解析"
@@ -1071,6 +1117,11 @@ msgstr "有效 SHA-256"
 msgid "Eligible ports"
 msgstr "可用端口"
 
+msgid ""
+"Eligible traffic requires hardware flowtable hooks for its path. Saving here "
+"does not change firewall settings."
+msgstr "符合条件的流量需要其路径上的硬件流表钩子。在此处保存不会更改防火墙设置。"
+
 msgid "Enable"
 msgstr "启用"
 
@@ -1083,6 +1134,9 @@ msgstr "启用任意 IP ACS 劫持重定向"
 msgid "Enable bridge-mode MQTT redirect"
 msgstr "启用桥接模式 MQTT 重定向"
 
+msgid "Enable external to ONU offload"
+msgstr "启用外部到 ONU 卸载"
+
 msgid "Enable FTTR hardware offload"
 msgstr "启用 FTTR 硬件加速"
 
@@ -1094,6 +1148,9 @@ msgstr "启用管理网络"
 
 msgid "Enable ONU bridge offload"
 msgstr "启用从网关桥接硬件加速"
+
+msgid "Enable ONU to external offload"
+msgstr "启用 ONU 到外部卸载"
 
 msgid "Enable provisioning"
 msgstr "启用配置下发"
@@ -1113,6 +1170,9 @@ msgstr "已启用"
 msgid "Engine and admission status"
 msgstr "引擎与准入状态"
 
+msgid "Engine attached"
+msgstr "引擎已挂接"
+
 msgid ""
 "Enter a complete LANDevice.1 interface reference, without trailing dot or "
 "comma."
@@ -1127,6 +1187,9 @@ msgstr "请输入非空 UTF-8 脚本，大小不超过 64 KiB，且不含 NUL �
 msgid "Enter a valid IPv4 address."
 msgstr "请输入有效的 IPv4 地址。"
 
+msgid "Enter a valid Linux interface name (up to 15 characters)."
+msgstr "输入有效的 Linux 接口名称（最多 15 个字符）。"
+
 msgid "Enter a VLAN ID in 1–4094."
 msgstr "请输入 1–4094 之间的 VLAN ID。"
 
@@ -1136,6 +1199,12 @@ msgstr "请输入 IPv4 地址或 CIDR 网段（例如 10.0.0.1 或 10.20.30.0/24
 msgid "Enter at least one VLAN ID in 1–4094."
 msgstr "请至少输入一个 1–4094 之间的 VLAN ID。"
 
+msgid "Enter exactly 20 hexadecimal digits."
+msgstr "请输入恰好 20 位十六进制数字。"
+
+msgid "Enter exactly one GPON PLOAM password: ASCII or hexadecimal."
+msgstr "请仅填写一种 GPON PLOAM 密码：ASCII 或十六进制。"
+
 msgid "Enter printable ASCII credentials within the supported length."
 msgstr "请输入长度符合限制的可打印 ASCII 认证凭据。"
 
@@ -1144,8 +1213,16 @@ msgid ""
 "inbound HTTP Basic credentials. No custom credential defaults are assumed."
 msgstr "请输入此 CPE 现有的连接请求凭据，而非 ACS 入站 HTTP Basic 凭据。自定义凭据无预设默认值。"
 
+msgid ""
+"Enter this device's Connection Request username and password in its CWMP "
+"settings."
+msgstr "请在此设备的 CWMP 设置中填写连接请求用户名和密码。"
+
 msgid "Entity"
 msgstr "实体"
+
+msgid "Entries"
+msgstr "条目数"
 
 msgid "Equalization delay"
 msgstr "均衡延迟"
@@ -1209,11 +1286,17 @@ msgstr "已存在（%s 字节）"
 msgid "Exit code"
 msgstr "退出码"
 
+msgid "Expected GPON PLOAM password (ASCII)"
+msgstr "预期 GPON PLOAM 密码（ASCII）"
+
+msgid "Expected GPON PLOAM password (hex)"
+msgstr "预期 GPON PLOAM 密码（十六进制）"
+
 msgid "Expected LOID"
 msgstr "期望 LOID"
 
-msgid "Expected password"
-msgstr "期望密码"
+msgid "Expected OMCI password"
+msgstr "预期 OMCI 逻辑密码"
 
 msgid "Explicit wildcard (* — any valid path)"
 msgstr "显式通配（* — 任意合法路径）"
@@ -1223,6 +1306,9 @@ msgstr "导出 JSON"
 
 msgid "Export NDJSON"
 msgstr "导出 NDJSON"
+
+msgid "External"
+msgstr "外部"
 
 msgid "Factory calibration applied through checked I2C transactions."
 msgstr "原厂校准已通过经检查的 I²C 事务完成应用。"
@@ -1240,6 +1326,9 @@ msgstr "原厂工具"
 
 msgid "Failed"
 msgstr "失败"
+
+msgid "Failed stage"
+msgstr "失败阶段"
 
 msgid "Failed to parse calibration file"
 msgstr "校准文件解析失败"
@@ -1271,11 +1360,22 @@ msgstr "文件校验成功：%s（%s 字节）"
 msgid "File written to"
 msgstr "文件已写入"
 
+msgid ""
+"Fill only one PLOAM password field. ASCII is padded with zero bytes to 10 "
+"bytes."
+msgstr "仅填写一个 PLOAM 密码字段。ASCII 密码末尾补零至 10 字节。"
+
 msgid "Filter by name, serial, MAC or IP…"
 msgstr "按名称、序列号、MAC 或 IP 筛选…"
 
 msgid "Filter devices by name, serial, MAC or IP"
 msgstr "按名称、序列号、MAC 或 IP 筛选设备"
+
+msgid "Filter list"
+msgstr "过滤表"
+
+msgid "Filter loaded objects by name, MAC or IP"
+msgstr "按名称、MAC 或 IP 筛选已加载的终端"
 
 msgid "Firewall hooks"
 msgstr "防火墙钩子"
@@ -1315,6 +1415,12 @@ msgid ""
 "table."
 msgstr "流表不可用。读取失败不应被视为空表。"
 
+msgid "Forward operation"
+msgstr "转发操作"
+
+msgid "Forwarding verified"
+msgstr "转发已验证"
+
 msgid "FPGA"
 msgstr "FPGA"
 
@@ -1351,11 +1457,20 @@ msgid ""
 "fttrctl CLI utility."
 msgstr "FTTR 控制器守护进程、OMCI 与 CWMP TR-069 配置管理后端服务，以及 fttrctl 命令行工具。"
 
+msgid "FTTR downstream bridge"
+msgstr "FTTR 下行桥接"
+
+msgid "FTTR downstream bridge port limit"
+msgstr "FTTR 下行桥接端口限制"
+
 msgid "FTTR hardware status"
 msgstr "FTTR 硬件状态"
 
 msgid "FTTR ONU → WAN NAT44 and routed hardware acceleration"
 msgstr "FTTR ONU → WAN NAT44 与路由硬件加速"
+
+msgid "FTTR ONU to a non-FTTR port, including Ethernet on the same bridge"
+msgstr "FTTR ONU 到非 FTTR 端口，包括同一桥接上的以太网"
 
 msgid "FTTR overview"
 msgstr "FTTR 概览"
@@ -1371,6 +1486,9 @@ msgstr "FTTR 拓扑图画布"
 
 msgid "G.988 encoded field values"
 msgstr "G.988 编码字段值"
+
+msgid "GEM ports"
+msgstr "GEM 端口"
 
 msgid "General Settings"
 msgstr "通用设置"
@@ -1409,6 +1527,9 @@ msgstr "GPON下行发光"
 
 msgid "GPON downstream transmission"
 msgstr "GPON 下行传输"
+
+msgid "GPON PLOAM password"
+msgstr "GPON PLOAM 密码"
 
 msgid "GPON TX control register"
 msgstr "GPON TX 控制寄存器"
@@ -1479,6 +1600,17 @@ msgstr "HTTP Basic 密码"
 msgid "HTTP Basic username"
 msgstr "HTTP Basic 用户名"
 
+msgid "HTTP request accepted and Event 6 Inform observed."
+msgstr "HTTP 请求已接受，并已观察到 Event 6 Inform。"
+
+msgid ""
+"HTTP request accepted, but no Event 6 Inform was observed. Periodic Inform "
+"may still be working."
+msgstr "HTTP 请求已接受，但未观察到 Event 6 Inform。设备的周期上报仍可能正常。"
+
+msgid "HTTP request accepted; waiting for Event 6 Inform."
+msgstr "HTTP 请求已接受，正在等待 Event 6 Inform。"
+
 msgid "Identity age"
 msgstr "标识留存时长"
 
@@ -1534,6 +1666,11 @@ msgstr "索引 %s → 代码 %s"
 
 msgid "Inherit global policy"
 msgstr "继承全局策略"
+
+msgid ""
+"Inherit uses the entire global policy. A device override uses only the "
+"credentials entered here."
+msgstr "继承时使用整套全局策略；单独覆盖时仅使用在此填写的凭据。"
 
 msgid "Inner filter (priority / VID / TPID-DEI)"
 msgstr "内层过滤（优先级 / VID / TPID-DEI）"
@@ -1597,6 +1734,9 @@ msgstr "无效的 MIB 快照数据分片"
 msgid "Invalid MIB snapshot size"
 msgstr "无效的 MIB 快照大小"
 
+msgid "Inventory age"
+msgstr "清单采集时间"
+
 msgid "Inventory unavailable for this node."
 msgstr "此节点的库存不可用。"
 
@@ -1642,6 +1782,9 @@ msgstr "最后通知"
 msgid "Last Inform: %s"
 msgstr "最后通知：%s"
 
+msgid "Last observed"
+msgstr "上次观测"
+
 msgid "Last received"
 msgstr "最后接收时间"
 
@@ -1657,6 +1800,9 @@ msgstr "最后遥测时间"
 msgid "Last update / task"
 msgstr "最后更新 / 任务"
 
+msgid "Last verified"
+msgstr "最近校验"
+
 msgid "Last write: %s"
 msgstr "上次写入：%s"
 
@@ -1671,6 +1817,15 @@ msgstr "已学习"
 
 msgid "Learned behind gateway"
 msgstr "网关下游学习对象"
+
+msgid "Learned from bridge table"
+msgstr "网桥表已学习"
+
+msgid "Learning age at sample time"
+msgstr "采样时距上次学习的时间"
+
+msgid "Learning bridge"
+msgstr "学习网桥"
 
 msgid "Leave unchanged"
 msgstr "保持不变"
@@ -1760,6 +1915,9 @@ msgstr "PON 逻辑链路"
 msgid "LOID and password"
 msgstr "LOID 和密码"
 
+msgid "LOID only"
+msgstr "仅 LOID"
+
 msgid "LuCI FTTR App"
 msgstr "LuCI FTTR 管理界面"
 
@@ -1791,8 +1949,8 @@ msgstr "管理 HM2004-DU UX3326 校准快照。自动按此顺序选择第一个
 msgid "Managed bridge"
 msgstr "管理桥接接口"
 
-msgid "Managed bridge interface for FTTR logical devices (default: br-lan)"
-msgstr "FTTR 逻辑接口挂载的目标网桥（默认：br-lan）"
+msgid "Managed bridge interface for FTTR logical devices (default: %s)"
+msgstr "FTTR 逻辑接口挂载的目标网桥（默认：%s）"
 
 msgid "Managed objects and lifecycle intent"
 msgstr "受管对象与生命周期意图"
@@ -1836,6 +1994,9 @@ msgstr "管理 VLAN"
 msgid "Manual"
 msgstr "手动"
 
+msgid "Manual action"
+msgstr "人工处置"
+
 msgid ""
 "Manual mode only discovers and plans. Use Apply management configuration on "
 "the Synchronization page to create or update the isolated network, ACS "
@@ -1865,6 +2026,12 @@ msgstr "FTTR 端口 NPU 硬件加速与流表绑定的总准入开关"
 
 msgid "Matched"
 msgstr "已匹配"
+
+msgid "Matching loaded objects: %d of %d"
+msgstr "已加载的终端：匹配 %d / %d 个"
+
+msgid "Matching terminals: %d"
+msgstr "匹配终端：%d 个"
 
 msgid "Memory"
 msgstr "内存"
@@ -1934,6 +2101,9 @@ msgstr "更多地址"
 msgid "More identity information"
 msgstr "更多身份信息"
 
+msgid "More search results"
+msgstr "更多搜索结果"
+
 msgid "MQTT ready"
 msgstr "MQTT 已就绪"
 
@@ -1954,6 +2124,11 @@ msgstr "名称"
 
 msgid "Name is required."
 msgstr "名称不能为空。"
+
+msgid ""
+"Name of an existing Linux bridge. Leave blank to use %s. Restart FTTR to "
+"apply."
+msgstr "现有 Linux 桥接的名称。留空以使用 %s。重启 FTTR 以应用。"
 
 msgid "Network"
 msgstr "网络"
@@ -2028,6 +2203,9 @@ msgstr "所选平台未报告任何下行端口。"
 msgid "No entities recorded for this ME class."
 msgstr "该 ME 类无实体记录。"
 
+msgid "No GEM ports reported."
+msgstr "未上报 GEM 端口。"
+
 msgid "No HL202 optical devices were found."
 msgstr "未找到 HL202 光设备。"
 
@@ -2072,6 +2250,17 @@ msgstr "尚未成功生成快照"
 msgid "No valid data"
 msgstr "无有效数据"
 
+msgid ""
+"No verified default credentials. Turn off backend defaults and enter this "
+"device's existing Connection Request credentials."
+msgstr "没有已验证的默认凭据。请关闭后端默认凭据，填写此设备现有的连接请求用户名和密码。"
+
+msgid "No VLAN filters reported."
+msgstr "未上报 VLAN 过滤器。"
+
+msgid "No VLAN operations reported."
+msgstr "未上报 VLAN 操作规则。"
+
 msgid "Node and link details"
 msgstr "节点与链路详情"
 
@@ -2102,6 +2291,9 @@ msgstr "未采集"
 msgid "Not configured"
 msgstr "未配置"
 
+msgid "Not observed in this snapshot"
+msgstr "本次快照未观测到"
+
 msgid "Not pinned"
 msgstr "未绑定固定接口"
 
@@ -2111,17 +2303,29 @@ msgstr "尚未读取"
 msgid "Not ready"
 msgstr "未就绪"
 
+msgid "Not received"
+msgstr "未收到"
+
 msgid "Not registered"
 msgstr "尚未注册"
 
 msgid "Not required"
 msgstr "不需要"
 
+msgid "Not selected for bridging"
+msgstr "未选择用于桥接"
+
 msgid "Not started"
 msgstr "未开始"
 
 msgid "Not Started"
 msgstr "未开始"
+
+msgid "Not supported"
+msgstr "不支持"
+
+msgid "Not verified"
+msgstr "未验证"
 
 msgid "Note: Register"
 msgstr "注意：寄存器"
@@ -2143,6 +2347,9 @@ msgstr "NPU 硬件加速"
 
 msgid "NPU hardware acceleration is not compiled or unsupported on this target."
 msgstr "当前固件未编译 NPU 硬件加速功能，或此设备不支持。"
+
+msgid "NPU policy uses a different bridge: %s"
+msgstr "NPU 策略使用不同的桥接：%s"
 
 msgid "NPU status request timed out"
 msgstr "NPU 状态请求超时"
@@ -2179,6 +2386,9 @@ msgstr "对象不可用"
 
 msgid "Observation interface"
 msgstr "观测接口"
+
+msgid "Observation status"
+msgstr "观测状态"
 
 msgid "Observed identity and relationship"
 msgstr "观测到的身份和关系"
@@ -2221,6 +2431,12 @@ msgstr "离线或过期"
 msgid "Offline sample at raw 0x5980:"
 msgstr "原始值 0x5980 处的离线样本："
 
+msgid "Offload"
+msgstr "卸载"
+
+msgid "OLT channel GEM"
+msgstr "OLT 通道 GEM"
+
 msgid "OMCC version"
 msgstr "OMCC 版本"
 
@@ -2254,6 +2470,9 @@ msgstr "子猫 OMCI 认证"
 msgid "ONU bridge offload"
 msgstr "从网关桥接加速"
 
+msgid "ONU FEC (↓ / ↑)"
+msgstr "ONU FEC（↓ / ↑）"
+
 msgid "ONU FEC monitoring"
 msgstr "ONU FEC 监测"
 
@@ -2275,11 +2494,20 @@ msgstr "从网关收光"
 msgid "ONU slot"
 msgstr "ONU 槽位"
 
+msgid "ONU-reported GPON PLOAM password (hex)"
+msgstr "子猫实际上报的 GPON PLOAM 密码（十六进制）"
+
 msgid "ONU-reported LOID"
 msgstr "子猫实际上报的 LOID"
 
-msgid "ONU-reported password"
-msgstr "子猫实际上报的密码"
+msgid "ONU-reported OMCI password"
+msgstr "子猫实际上报的 OMCI 逻辑密码"
+
+msgid "ONU/external offload"
+msgstr "ONU/外部卸载"
+
+msgid "Open FTTR configuration"
+msgstr "打开 FTTR 配置"
 
 msgid "Open optical status and ONU/MIB details"
 msgstr "打开光路状态与 ONU/MIB 详情"
@@ -2337,6 +2565,12 @@ msgstr "接收光功率"
 msgid "Optical serial"
 msgstr "光纤 SN"
 
+msgid "Optical SN allowlist"
+msgstr "光侧 SN 白名单"
+
+msgid "Optical SN and GPON PLOAM password"
+msgstr "光侧 SN 和 GPON PLOAM 密码"
+
 msgid "Optical sub-gateway"
 msgstr "光网络子网关"
 
@@ -2356,6 +2590,9 @@ msgstr "原始 ACS 目标"
 
 msgid "Original endpoints"
 msgstr "原始端点"
+
+msgid "Outcome"
+msgstr "结果"
 
 msgid "Outer filter (priority / VID / TPID-DEI)"
 msgstr "外层过滤（优先级 / VID / TPID-DEI）"
@@ -2425,6 +2662,9 @@ msgstr "周期性触发"
 msgid "Periodic synchronization interval (minutes)"
 msgstr "周期性同步间隔（分钟）"
 
+msgid "Phase"
+msgstr "阶段"
+
 msgid "Physical link speed"
 msgstr "物理链路速率"
 
@@ -2446,6 +2686,9 @@ msgstr "固定 ONU ID"
 msgid "Platform"
 msgstr "平台"
 
+msgid "PON mode"
+msgstr "PON 模式"
+
 msgid "PONWrt Firmware"
 msgstr "PONWrt 固件"
 
@@ -2454,6 +2697,9 @@ msgstr "端口准入"
 
 msgid "Port bindings"
 msgstr "端口绑定"
+
+msgid "Port ID"
+msgstr "端口 ID"
 
 msgid "Port status"
 msgstr "端口状态"
@@ -2475,6 +2721,9 @@ msgstr "预览差异变更（只读）"
 
 msgid "Previous configuration"
 msgstr "先前配置"
+
+msgid "Previous observation"
+msgstr "仅有上次观测记录"
 
 msgid "Previous snapshot retained"
 msgstr "保留的历史快照"
@@ -2502,6 +2751,9 @@ msgstr "配置详情"
 
 msgid "Provisioning is disabled"
 msgstr "配置下发已禁用"
+
+msgid "Publication"
+msgstr "发布状态"
 
 msgid "Quick diagnostic commands"
 msgstr "快捷诊断命令"
@@ -2538,6 +2790,9 @@ msgstr "读取设备当前参数并自动校验匹配的设置，不写入设备
 msgid "Read duration"
 msgstr "读取耗时"
 
+msgid "Read error"
+msgstr "读取错误"
+
 msgid "Read MIB"
 msgstr "读取 MIB"
 
@@ -2563,6 +2818,9 @@ msgid ""
 "Read-only observed register diagnostics. Sampling is limited to 120 samples "
 "and 60 seconds; it stops when this panel becomes inactive."
 msgstr "只读寄存器诊断。最多采集 120 个样本、持续 60 秒；离开此面板时停止采样。"
+
+msgid "Readback verified"
+msgstr "回读已验证"
 
 msgid "Reading"
 msgstr "读取中"
@@ -2609,6 +2867,9 @@ msgstr "接收功率（下行）"
 msgid "Received bytes"
 msgstr "接收字节数"
 
+msgid "Received frame rules"
+msgstr "接收帧规则"
+
 msgid "Received multicast"
 msgstr "接收组播包数"
 
@@ -2629,6 +2890,9 @@ msgstr "记录 / 诊断信息"
 
 msgid "Recovering"
 msgstr "恢复中"
+
+msgid "Recovery"
+msgstr "恢复状态"
 
 msgid "Redirect ACS target"
 msgstr "重定向 ACS 目标"
@@ -2685,6 +2949,9 @@ msgstr "关系"
 
 msgid "Reload"
 msgstr "重新加载"
+
+msgid "Remote execution"
+msgstr "远端执行"
 
 msgid "Remote shell command"
 msgstr "远程 Shell 命令"
@@ -2790,6 +3057,9 @@ msgstr "检查并修复配置"
 msgid "Revision"
 msgstr "版本"
 
+msgid "Routed"
+msgstr "路由"
+
 msgid "Routed offload mask"
 msgstr "路由卸载掩码"
 
@@ -2805,8 +3075,14 @@ msgstr "规则已安装"
 msgid "Rule name"
 msgstr "规则名称"
 
+msgid "Running downstream bridge"
+msgstr "运行中的下行桥接"
+
 msgid "RX wavelength"
 msgstr "接收波长"
+
+msgid "s"
+msgstr "秒"
 
 msgid "Sample time"
 msgstr "采样时间"
@@ -2890,6 +3166,9 @@ msgstr "作用域与 FTTR ONU"
 msgid "Search ME name or Class ID…"
 msgstr "搜索 ME 名称或 Class ID…"
 
+msgid "Searching terminal observations…"
+msgstr "正在搜索终端观测记录…"
+
 msgid "Security"
 msgstr "安全加密"
 
@@ -2970,6 +3249,9 @@ msgstr "此构建中不可用选定的 OMCI 适配器。"
 msgid "Self-heal / retry"
 msgstr "自愈 / 重试"
 
+msgid "Sending Connection Request…"
+msgstr "正在发送连接请求…"
+
 msgid "Service IP / Netmask"
 msgstr "服务 IP / 子网掩码"
 
@@ -3005,6 +3287,11 @@ msgstr "大小："
 msgid "Skipped"
 msgstr "已跳过"
 
+msgid ""
+"SN modes use the optical serial numbers of configured devices as an "
+"allowlist."
+msgstr "SN 认证使用已配置设备的光侧序列号作为白名单。"
+
 msgid "Snapshot"
 msgstr "数据快照"
 
@@ -3016,6 +3303,9 @@ msgstr "固件镜像列表"
 
 msgid "Some data sources are unavailable"
 msgstr "部分数据源不可用"
+
+msgid "Some gateway inventories could not be searched."
+msgstr "部分网关的终端记录未能搜索。"
 
 msgid "Source"
 msgstr "源"
@@ -3094,6 +3384,9 @@ msgstr "状态"
 
 msgid "Status refresh failed: %s"
 msgstr "状态刷新失败：%s"
+
+msgid "Status unavailable"
+msgstr "状态不可用"
 
 msgid "Status:"
 msgstr "状态："
@@ -3214,14 +3507,46 @@ msgstr "模板正在使用中。"
 msgid "Templates"
 msgstr "模板配置"
 
+msgid "Terminal reply"
+msgstr "终态回复"
+
+msgid "Terminal search results"
+msgstr "终端搜索结果"
+
 msgid "Text omitted at the shared byte limit."
 msgstr "已因达到共享字节上限而省略文本。"
 
 msgid "The calibration profile changed. Reload this page."
 msgstr "校准类型已发生变化，请重新加载页面。"
 
+msgid "The Connection Request HTTP response exceeded the size limit."
+msgstr "连接请求的 HTTP 响应超过大小限制。"
+
 msgid "The continuation is no longer valid. Refresh the topology."
 msgstr "续传已无效。刷新拓扑。"
+
+msgid ""
+"The device did not advertise a usable Connection Request URL matching its "
+"Inform source."
+msgstr "设备未上报可用且与 Inform 来源地址一致的连接请求 URL。"
+
+msgid "The device rejected the Connection Request."
+msgstr "设备拒绝了连接请求。"
+
+msgid ""
+"The device replied without Digest authentication. Active wake-up is "
+"unverified."
+msgstr "设备在未进行 Digest 认证时直接返回成功，主动唤醒尚未验证。"
+
+msgid ""
+"The device returned 401 after Digest authentication. Check its Connection "
+"Request username and password."
+msgstr "设备在收到 Digest 认证请求后仍返回 401。请检查连接请求用户名和密码。"
+
+msgid ""
+"The device returned 401 without a usable Digest challenge. Check the "
+"Connection Request port and the device's Digest support."
+msgstr "设备返回 401，但没有提供可用的 Digest 质询。请检查连接请求端口和设备是否支持 Digest。"
 
 msgid ""
 "The file must contain 288 bytes, or 56 register bytes with supplemented "
@@ -3252,9 +3577,6 @@ msgstr "选定的平台未将此 ONU-ID 暴露为可用接口。"
 
 msgid "The selected version was applied by the optical owner."
 msgstr "选定的版本由光网络运营商应用。"
-
-msgid "The state file path must be absolute."
-msgstr "状态文件路径必须为绝对路径。"
 
 msgid "The tutorial for adding and configuring sub-gateways will be provided here."
 msgstr "添加与配置从网关的操作指南将在此展示。"
@@ -3539,6 +3861,9 @@ msgstr "上游 DHCP（桥接）"
 msgid "Upstream gateway"
 msgstr "上游网关"
 
+msgid "Upstream PHY rate"
+msgstr "上行 PHY 速率"
+
 msgid "Uptime"
 msgstr "运行时间"
 
@@ -3550,6 +3875,9 @@ msgstr "设为 0 表示禁用，或输入 1–1440 分钟。"
 
 msgid "Use 1–%s printable ASCII characters; spaces are significant."
 msgstr "请输入 1–%s 个可打印 ASCII 字符；空格参与匹配。"
+
+msgid "Use 20 hexadecimal digits to specify the exact 10 bytes."
+msgstr "请用 20 位十六进制数字指定完整的 10 字节密码。"
 
 msgid ""
 "Use a bridge interface name of 1–15 letters, digits, dots, underscores or "
@@ -3594,6 +3922,9 @@ msgstr "供应商"
 msgid "Verified"
 msgstr "已校验"
 
+msgid "Verified revision"
+msgstr "已验证版本"
+
 msgid "Verifying"
 msgstr "校验中"
 
@@ -3615,6 +3946,12 @@ msgstr "查看 OMCI / MIB 详情"
 msgid "VLAN"
 msgstr "VLAN"
 
+msgid "VLAN filters"
+msgstr "VLAN 过滤器"
+
+msgid "VLAN operations"
+msgstr "VLAN 操作"
+
 msgid "VLAN tables collected"
 msgstr "已收集 VLAN 表"
 
@@ -3635,6 +3972,9 @@ msgstr "等待 Broker"
 
 msgid "Waiting evidence"
 msgstr "等待证据"
+
+msgid "Waiting for bridge"
+msgstr "等待桥接"
 
 msgid "Waiting for device reset recovery"
 msgstr "等待设备重置恢复"
@@ -3710,11 +4050,20 @@ msgstr "权重"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Wi-Fi associated"
+msgstr "Wi-Fi 已关联"
+
 msgid "Wi-Fi cleanup policy"
 msgstr "Wi-Fi 清理策略"
 
+msgid "Wi-Fi frequency"
+msgstr "Wi-Fi 频率"
+
 msgid "Wi-Fi reconciling"
 msgstr "Wi-Fi 调谐中"
+
+msgid "Wi-Fi signal"
+msgstr "Wi-Fi 信号强度"
 
 msgid "Wi-Fi stage"
 msgstr "Wi-Fi 阶段"
@@ -3731,8 +4080,14 @@ msgstr "通配（任意合法路径）"
 msgid "Wireless association"
 msgstr "无线关联"
 
+msgid "Write attempted"
+msgstr "已尝试写入"
+
 msgid "Write settings and execution"
 msgstr "写入设置与执行"
+
+msgid "Write verified"
+msgstr "写入已验证"
 
 msgid "Writing"
 msgstr "写入中"
